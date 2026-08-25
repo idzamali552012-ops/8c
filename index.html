@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kelas VIII C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#100D08; --card:#1F1910; --card-2:#271F13;
+    --yellow:#FFC940; --amber:#FF9F1C; --gold:#FFD874;
+    --ink:#FFF8E8; --muted:#9C8F76; --muted-2:#5C5340; --line:#33291A;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    background:var(--bg); color:var(--ink); font-family:'Inter', sans-serif;
+    min-height:100%; overflow-x:hidden; position:relative;
+  }
+  ::selection{ background:var(--yellow); color:#100D08; }
+
+  /* --- Partikel melayang (beda total dari gaya aurora di halaman lain) --- */
+  .partikel{ position:fixed; inset:0; overflow:hidden; z-index:0; pointer-events:none; }
+  .partikel span{
+    position:absolute; bottom:-20px; border-radius:50%;
+    background:radial-gradient(circle, rgba(255,201,64,0.9), rgba(255,201,64,0));
+    animation:melayang linear infinite;
+  }
+  @keyframes melayang{
+    0%{ transform:translateY(0) translateX(0); opacity:0; }
+    10%{ opacity:.7; }
+    90%{ opacity:.5; }
+    100%{ transform:translateY(-110vh) translateX(var(--drift, 20px)); opacity:0; }
+  }
+
+  .app{ position:relative; z-index:2; max-width:480px; margin:0 auto; min-height:100vh; padding:60px 24px 40px; display:flex; flex-direction:column; }
+
+  /* --- LOGO / LENCANA KELAS --- */
+  .lencana-wrap{ display:flex; justify-content:center; margin:20px 0 8px; opacity:0; animation:munculSkala .8s cubic-bezier(.2,.8,.2,1) .1s forwards; }
+  @keyframes munculSkala{ from{ opacity:0; transform:scale(.6) rotate(-15deg);} to{ opacity:1; transform:scale(1) rotate(0deg);} }
+
+  .lencana{ position:relative; width:132px; height:132px; }
+  .cincin{ position:absolute; inset:0; border-radius:50%; border:1.5px dashed rgba(255,201,64,0.35); animation:putar 22s linear infinite; }
+  .cincin.b{ inset:14px; border-style:dotted; border-color:rgba(255,159,28,0.4); animation:putarBalik 16s linear infinite; }
+  @keyframes putar{ from{ transform:rotate(0deg);} to{ transform:rotate(360deg);} }
+  @keyframes putarBalik{ from{ transform:rotate(360deg);} to{ transform:rotate(0deg);} }
+
+  .lencana-inti{
+    position:absolute; inset:26px; border-radius:50%;
+    background:radial-gradient(circle at 32% 28%, var(--gold), var(--yellow) 55%, var(--amber) 100%);
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+    box-shadow:0 0 55px rgba(255,201,64,0.4), inset 0 -8px 16px rgba(0,0,0,0.18);
+    animation:napas 3.6s ease-in-out infinite;
+  }
+  @keyframes napas{ 0%,100%{ box-shadow:0 0 55px rgba(255,201,64,0.4), inset 0 -8px 16px rgba(0,0,0,0.18);} 50%{ box-shadow:0 0 75px rgba(255,201,64,0.6), inset 0 -8px 16px rgba(0,0,0,0.18);} }
+  .lencana-inti .kode{ font-family:'Space Grotesk', sans-serif; font-weight:800; font-size:30px; color:#1A1206; letter-spacing:-0.01em; line-height:1; }
+  .lencana-inti .roman{ font-family:'JetBrains Mono', monospace; font-size:9px; color:#5C4413; letter-spacing:.18em; margin-top:3px; }
+
+  /* kilau nyapu lewat badge */
+  .lencana-inti::after{
+    content:''; position:absolute; inset:0; border-radius:50%; overflow:hidden;
+    background:linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.55) 48%, transparent 66%);
+    background-size:250% 250%; background-position:-40% -40%;
+    animation:kilau 4.5s ease-in-out infinite;
+  }
+  @keyframes kilau{ 0%,55%{ background-position:-40% -40%;} 75%,100%{ background-position:140% 140%;} }
+
+  .bintang{ position:absolute; font-size:11px; animation:kedip 2.4s ease-in-out infinite; }
+  .bintang.s1{ top:6px; right:18px; animation-delay:.3s; }
+  .bintang.s2{ bottom:10px; left:8px; animation-delay:1.1s; }
+  .bintang.s3{ top:40%; right:-4px; animation-delay:.7s; }
+  @keyframes kedip{ 0%,100%{ opacity:.25; transform:scale(.8);} 50%{ opacity:1; transform:scale(1.15);} }
+
+  /* --- SAMBUTAN: kata muncul satu-satu --- */
+  .sambutan{ text-align:center; margin-top:26px; }
+  .sambutan .waktu{
+    font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--amber); margin-bottom:10px; opacity:0; animation:munculNaik .5s ease .9s forwards;
+  }
+  .judul-kelas{
+    font-family:'Space Grotesk', sans-serif; font-weight:800; font-size:34px; line-height:1.12;
+    letter-spacing:-0.02em;
+  }
+  .judul-kelas .kata{ display:inline-block; opacity:0; transform:translateY(16px); animation:munculNaik .55s cubic-bezier(.2,.8,.2,1) forwards; }
+  .judul-kelas em{
+    font-style:normal;
+    background:linear-gradient(180deg, var(--gold), var(--amber));
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  @keyframes munculNaik{ to{ opacity:1; transform:translateY(0);} }
+
+  .tanggal-line{
+    margin-top:14px; font-size:13px; color:var(--muted); opacity:0;
+    animation:munculNaik .5s ease 1.5s forwards;
+  }
+
+  /* --- NAV --- */
+  .nav-list{ display:flex; flex-direction:column; gap:13px; margin-top:34px; }
+  .nav-card{
+    display:flex; align-items:center; gap:15px; text-decoration:none; color:var(--ink);
+    background:var(--card); border:1.5px solid var(--line); border-radius:18px; padding:17px;
+    position:relative; overflow:hidden; cursor:pointer;
+    transition:transform .18s ease, border-color .18s ease;
+    opacity:0; transform:translateY(14px); animation:munculNaik .55s ease forwards;
+  }
+  .nav-card:nth-child(1){ animation-delay:1.7s; }
+  .nav-card:nth-child(2){ animation-delay:1.85s; }
+  .nav-card:active{ transform:scale(0.97); }
+  .nav-card:hover{ border-color:var(--yellow); }
+  .nav-card .ic{
+    width:50px; height:50px; border-radius:14px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; font-size:22px;
+  }
+  .nav-card.a .ic{ background:linear-gradient(145deg, var(--gold), var(--amber)); }
+  .nav-card.b .ic{ background:var(--card-2); border:1px solid var(--line); }
+  .nav-card .txt{ flex:1; min-width:0; }
+  .nav-card .txt .t{ font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:15.5px; margin-bottom:2px; }
+  .nav-card .txt .d{ font-size:12px; color:var(--muted); line-height:1.4; }
+  .nav-card .arrow{ font-size:17px; color:var(--muted-2); flex-shrink:0; transition:transform .18s ease; }
+  .nav-card:hover .arrow{ transform:translateX(3px); color:var(--yellow); }
+
+  .foot{
+    margin-top:auto; padding-top:36px; text-align:center;
+    font-family:'JetBrains Mono', monospace; font-size:10.5px; color:var(--muted-2); letter-spacing:.08em;
+    opacity:0; animation:munculNaik .5s ease 2s forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="partikel" id="partikel"></div>
+
+<div class="app">
+  <div class="lencana-wrap">
+    <div class="lencana">
+      <div class="cincin"></div>
+      <div class="cincin b"></div>
+      <span class="bintang s1">✦</span>
+      <span class="bintang s2">✦</span>
+      <span class="bintang s3">✦</span>
+      <div class="lencana-inti">
+        <div class="kode">8C</div>
+        <div class="roman">KELAS VIII C</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sambutan">
+    <div class="waktu" id="waktuLabel">Pagi Ini</div>
+    <h1 class="judul-kelas" id="judulKelas"></h1>
+    <div class="tanggal-line" id="tanggalLine"></div>
+  </div>
+
+  <div class="nav-list">
+    <a class="nav-card a" href="csl.html">
+      <div class="ic">💬</div>
+      <div class="txt">
+        <div class="t">Chat Kelas</div>
+        <div class="d">Kirim info, foto, video & voice note</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+    <a class="nav-card b" href="jadwal.html">
+      <div class="ic">🗓️</div>
+      <div class="txt">
+        <div class="t">Jadwal Harian</div>
+        <div class="d">Pelajaran, piket & pembiasaan, seragam</div>
+      </div>
+      <div class="arrow">→</div>
+    </a>
+  </div>
+
+  <div class="foot">KELAS VIII C · TAHUN AJARAN 2026/2027</div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/akun.js"></script>
+<script>
+  // ============== PARTIKEL MELAYANG ==============
+  const partikelWrap = document.getElementById('partikel');
+  for (let i = 0; i < 16; i++) {
+    const p = document.createElement('span');
+    const ukuran = 3 + Math.random() * 5;
+    p.style.width = p.style.height = ukuran + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.setProperty('--drift', (Math.random() * 60 - 30) + 'px');
+    p.style.animationDuration = (10 + Math.random() * 12) + 's';
+    p.style.animationDelay = (Math.random() * 14) + 's';
+    partikelWrap.appendChild(p);
+  }
+
+  // ============== SAMBUTAN BERDASARKAN JAM, MUNCUL KATA PER KATA ==============
+  function infoWaktu(){
+    const h = new Date().getHours();
+    if (h >= 4 && h < 11) return { label: 'Pagi Ini', sapa: 'Selamat Pagi' };
+    if (h >= 11 && h < 15) return { label: 'Siang Ini', sapa: 'Selamat Siang' };
+    if (h >= 15 && h < 18) return { label: 'Sore Ini', sapa: 'Selamat Sore' };
+    return { label: 'Malam Ini', sapa: 'Selamat Malam' };
+  }
+
+  function tulisJudulBertahap(){
+    const { label, sapa } = infoWaktu();
+    document.getElementById('waktuLabel').textContent = label;
+
+    const judulEl = document.getElementById('judulKelas');
+    const kalimat = [`${sapa},`, 'Kelas', '<em>VIII&nbsp;C.</em>'];
+    judulEl.innerHTML = '';
+
+    let delay = 1.0;
+    kalimat.forEach((bagian, i) => {
+      const span = document.createElement('span');
+      span.className = 'kata';
+      span.innerHTML = bagian + (i < kalimat.length - 1 ? '&nbsp;' : '');
+      span.style.animationDelay = delay + 's';
+      judulEl.appendChild(span);
+      delay += 0.16;
+    });
+
+    document.getElementById('tanggalLine').textContent =
+      new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  tulisJudulBertahap();
+</script>
+</body>
+</html>
